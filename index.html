@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa's List — Levi's North Pole Tracker</title>
+  <meta name="description" content="Levi's magical North Pole Naughty & Nice tracker from Santa's Workshop." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation / Header Bar -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="brand-icon" aria-hidden="true">🎅</span>
+      <span class="brand-text">North Pole Live</span>
+      <span class="live-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="icon-pill" id="soundToggleBtn" aria-label="Toggle festive sounds" title="Toggle festive sounds">
+        <span id="soundIcon" aria-hidden="true">🔔</span>
+        <span class="pill-label" id="soundLabel">Sound On</span>
+      </button>
+      <button type="button" class="icon-pill parent-btn" id="parentModeBtn" aria-label="Parent Mode">
+        <span id="parentLockIcon" aria-hidden="true">🔒</span>
+        <span class="pill-label" id="parentLockLabel">Parents</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Christmas Countdown Banner -->
+    <section class="countdown-banner" aria-label="Christmas Countdown">
+      <span class="countdown-sparkle" aria-hidden="true">✨</span>
+      <p id="countdownText" class="countdown-text">Loading North Pole clock...</p>
+      <span class="countdown-sparkle" aria-hidden="true">🎄</span>
+    </section>
+
+    <!-- Main Hero Card: Santa & Levi's Nice-O-Meter -->
+    <section class="card hero-card">
+      <div class="candy-trim" aria-hidden="true"></div>
+
+      <div class="hero-header">
+        <button type="button" class="santa-avatar-btn" id="santaTapBtn" aria-label="Tap Santa for a magical North Pole message">
+          <svg class="santa-svg" viewBox="0 0 120 120" role="img" aria-label="Smiling Santa Claus">
+            <!-- Ears -->
+            <circle cx="27" cy="72" r="8" fill="#f7c8a0" />
+            <circle cx="93" cy="72" r="8" fill="#f7c8a0" />
+            <!-- Face -->
+            <circle cx="60" cy="72" r="30" fill="#fbd3b0" />
+            <!-- Beard -->
+            <path d="M30 70 C28 100, 44 115, 60 115 C76 115, 92 100, 90 70 C84 80, 74 80, 60 80 C46 80, 36 80, 30 70 Z" fill="#ffffff" />
+            <!-- Mustache -->
+            <path d="M60 79 C51 73, 39 76, 37 84 C45 86, 53 84, 60 81 C67 84, 75 86, 83 84 C81 76, 69 73, 60 79 Z" fill="#f1f5f9" />
+            <!-- Smile -->
+            <path d="M52 88 Q60 95 68 88" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Cheeks -->
+            <circle cx="42" cy="74" r="5" fill="#f48c8c" opacity="0.7" />
+            <circle cx="78" cy="74" r="5" fill="#f48c8c" opacity="0.7" />
+            <!-- Eyes & Eyebrows -->
+            <path d="M42 58 Q48 54 54 57" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M66 57 Q72 54 78 58" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="48" cy="65" r="3.8" fill="#1e293b" />
+            <circle cx="72" cy="65" r="3.8" fill="#1e293b" />
+            <circle cx="49.3" cy="63.6" r="1.3" fill="#ffffff" />
+            <circle cx="73.3" cy="63.6" r="1.3" fill="#ffffff" />
+            <!-- Nose -->
+            <circle cx="60" cy="72" r="5.2" fill="#e65c5c" />
+            <!-- Hat (drawn on top of forehead) -->
+            <path d="M27 50 C31 18, 66 8, 96 28 C100 31, 102 35, 98 39 C90 36, 88 43, 92 50 Z" fill="#d62828" />
+            <circle cx="101" cy="36" r="9.5" fill="#ffffff" />
+            <path d="M23 47 Q60 39 97 47 Q100 54 94 56 Q60 49 26 56 Q20 54 23 47 Z" fill="#ffffff" />
+          </svg>
+          <span class="tap-hint">Tap Santa!</span>
+        </button>
+
+        <div class="hero-title-group">
+          <div class="status-chip" id="statusChip">🎄 Officially on the Nice List!</div>
+          <h1 class="hero-title">Levi's Santa's List</h1>
+          <p class="santa-speech" id="santaSpeech">
+            "Ho Ho Ho, Levi! Santa and the elves are cheering for you at the North Pole!"
+          </p>
+        </div>
+      </div>
+
+      <!-- Giant Visual Nice-O-Meter -->
+      <div class="meter-section" aria-label="Levi's Nice-O-Meter">
+        <div class="meter-labels">
+          <span class="meter-end meter-end-left">❄️ Try Again</span>
+          <span class="meter-score-readout" id="meterScoreLabel">Nice Meter: 75%</span>
+          <span class="meter-end meter-end-right">Super Nice! ⭐</span>
+        </div>
+
+        <div class="meter-track-wrap">
+          <div class="meter-track" role="progressbar" id="meterProgressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
+            <div class="meter-fill" id="meterFill">
+              <div class="meter-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Sliding Sleigh Marker -->
+          <div class="sleigh-marker" id="sleighMarker" aria-hidden="true">
+            <div class="sleigh-bubble">🛷</div>
+          </div>
+        </div>
+
+        <div class="meter-milestones" aria-hidden="true">
+          <span class="milestone" data-threshold="0">❄️<small>Fresh Start</small></span>
+          <span class="milestone" data-threshold="35">🦌<small>Warming Up</small></span>
+          <span class="milestone" data-threshold="70">🎄<small>Nice List</small></span>
+          <span class="milestone" data-threshold="90">🌟<small>Top Helper</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parent Controls Panel (Hidden until unlocked) -->
+    <section class="card parent-panel hidden" id="parentPanel" aria-label="Parent Controls">
+      <div class="parent-panel-header">
+        <div>
+          <h2 class="section-title">🔑 Parent Workshop Controls</h2>
+          <p class="parent-subtitle">Tap a deed to update Levi's Nice-O-Meter right away.</p>
+        </div>
+        <button type="button" class="btn btn-lock" id="lockParentBtn">🔒 Lock</button>
+      </div>
+
+      <div class="parent-group">
+        <h3 class="group-heading nice-heading">⭐ Add a Nice Star</h3>
+        <div class="deed-grid" id="niceDeedGrid"></div>
+      </div>
+
+      <div class="parent-group">
+        <h3 class="group-heading oops-heading">❄️ Gentle "Oops / Try Again" Nudge</h3>
+        <div class="deed-grid" id="oopsDeedGrid"></div>
+      </div>
+
+      <div class="parent-group">
+        <h3 class="group-heading">✏️ Custom Deed</h3>
+        <form class="custom-deed-form" id="customDeedForm">
+          <input
+            type="text"
+            id="customDeedInput"
+            class="text-input"
+            placeholder="e.g., Helped put away trucks!"
+            maxlength="60"
+            required
+          />
+          <select id="customDeedPoints" class="select-input" aria-label="Points">
+            <option value="10">⭐ Nice (+10)</option>
+            <option value="5">⭐ Small Nice (+5)</option>
+            <option value="15">🌟 Super Nice (+15)</option>
+            <option value="-5">❄️ Gentle Oops (-5)</option>
+            <option value="-10">❄️ Big Oops (-10)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add Deed</button>
+        </form>
+      </div>
+
+      <div class="parent-utilities">
+        <div class="utility-row">
+          <button type="button" class="btn btn-secondary" id="undoBtn">↩️ Undo Last</button>
+          <button type="button" class="btn btn-secondary" id="nudgeDownBtn">➖ -5</button>
+          <button type="button" class="btn btn-secondary" id="nudgeUpBtn">➕ +5</button>
+          <button type="button" class="btn btn-secondary" id="changePinBtn">🔢 Change PIN</button>
+          <button type="button" class="btn btn-danger-soft" id="resetDayBtn">🌅 Fresh Start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Two-Column Grid: Star Jar & Recent Deeds -->
+    <div class="content-grid">
+      <!-- Levi's Star Jar -->
+      <section class="card jar-card">
+        <div class="card-header-row">
+          <h2 class="section-title">🌟 Levi's Star Jar</h2>
+          <span class="star-count-badge" id="starCountBadge">0 Stars</span>
+        </div>
+        <p class="card-helper">Every kind deed drops a shiny gold star into Levi's jar!</p>
+        <div class="star-jar" id="starJar" aria-label="Levi's collected gold stars">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Recent North Pole Log -->
+      <section class="card log-card">
+        <div class="card-header-row">
+          <h2 class="section-title">📜 Santa's Scroll</h2>
+          <span class="log-count-badge" id="logCountBadge">Recent Deeds</span>
+        </div>
+        <ul class="deed-log" id="deedLog">
+          <!-- Populated by JS -->
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Made with North Pole magic for Levi ✨</p>
+  </footer>
+
+  <!-- PIN Modal for Parent Mode -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closePinModalBtn" aria-label="Close">✕</button>
+      <div class="modal-icon" aria-hidden="true">🔑</div>
+      <h2 id="pinModalTitle" class="modal-title">Parent Mode</h2>
+      <p id="pinModalDesc" class="modal-desc">Enter your 4-digit Parent PIN</p>
+      <p id="pinDefaultHint" class="pin-hint">Default PIN: <strong>1225</strong> (Christmas!)</p>
+
+      <div class="pin-dots" id="pinDots" aria-live="polite">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="pin-error hidden" id="pinError" role="alert">Oops! Try that PIN again.</p>
+
+      <div class="keypad" id="pinKeypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" data-key="clear">Clear</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" data-key="back">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
